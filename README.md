@@ -1,5 +1,18 @@
 This is a [Plasmo extension](https://docs.plasmo.com/) project bootstrapped with [`plasmo init`](https://www.npmjs.com/package/plasmo).
 
+## Installation
+
+Prerequists:
+
+- [install git](https://git-scm.com/)
+- [install node](https://nodejs.org/)
+
+```bash
+git clone https://github.com/medialab/lore-selfie.git
+cd lore-selfie
+npm install
+```
+
 ## Getting Started
 
 First, run the development server:
