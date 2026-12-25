@@ -228,40 +228,14 @@ export default function Habits({
                                 r={generalRadius}
                               />
                               {breakdown
-
-                                // .filter(({portion}) => portion)
+                                .filter(({ portion }) => portion > 0)
                                 .map(({ key, position, portion }) => {
-                                  let tooltipContent
-
-                                  if (Object.values(datum.channels).length) {
-                                    const channelsTotalDuration = Object.values(
-                                      datum.channels
-                                    )
-                                      .filter((c) => c.platform === key)
-                                      .reduce((sum, c) => sum + c.duration, 0)
-                                    tooltipContent = `<div>Vous avez passé <strong>${Math.round(portion * 100)}%</strong> de votre temps de fréquentation de vidéos connectées sur <strong>${key}</strong> (${msToNiceDuration(channelsTotalDuration)} sur ${msToNiceDuration(datum[valueField])} cumulées enregistrées) pour ce créneau.</div>`
-                                    tooltipContent += `<div>Chaînes regardées : 
-                                    <ol>
-                                    ${Object.values(datum.channels)
-                                      .filter((c) => c.platform === key)
-                                      .sort((a, b) => {
-                                        if (a.duration > b.duration) {
-                                          return -1
-                                        }
-                                        return 1
-                                      })
-                                      .map(({ channel, duration }) => {
-                                        return `
-                                        <li>
-                                      ${Math.round((duration / channelsTotalDuration) * 100)}% - ${channel} (${msToNiceDuration(duration)})
-                                        </li>
-                                        `
-                                      })
-                                      .join("\n")}
-                                    </ol>
-                                    </div>`
-                                  } else {
-                                    tooltipContent = `<div>Vous avez passé environ ${Math.round(portion * 100)}% (${msToNiceDuration(datum[valueField])} cumulées) enregistrées sur ${key} pour ce créneau.</div>`
+                                  const tooltipProps = {
+                                    "data-tooltip-id": "habits-vis-tooltip",
+                                    "data-day": dayId,
+                                    "data-start": start,
+                                    "data-platform": key,
+                                    "data-portion": portion
                                   }
                                   const d = [
                                     ...partialCircle(
@@ -287,8 +261,7 @@ export default function Habits({
                                         r={generalRadius}
                                         fill={PLATFORMS_COLORS[key]}
                                         className="breakdown-object"
-                                        data-tooltip-id="habits-vis-tooltip"
-                                        data-tooltip-html={tooltipContent}
+                                        {...tooltipProps}
                                       />
                                     )
                                   }
@@ -298,8 +271,7 @@ export default function Habits({
                                       d={d}
                                       fill={PLATFORMS_COLORS[key]}
                                       className="breakdown-object"
-                                      data-tooltip-id="habits-vis-tooltip"
-                                      data-tooltip-html={tooltipContent}
+                                      {...tooltipProps}
                                     />
                                   )
                                 })}
@@ -313,7 +285,54 @@ export default function Habits({
                 : null}
             </g>
           </svg>
-          <Tooltip id="habits-vis-tooltip" />
+          <Tooltip
+            id="habits-vis-tooltip"
+            render={({ activeAnchor }) => {
+              if (!activeAnchor) return null
+              const day = activeAnchor.getAttribute("data-day")
+              const start = Number(activeAnchor.getAttribute("data-start"))
+              const platform = activeAnchor.getAttribute("data-platform")
+              const portion = Number(activeAnchor.getAttribute("data-portion"))
+              const datum = data?.[day]?.[start]
+              if (!datum) return null
+              const channels = Object.values(datum.channels)
+                .filter((channel) => channel.platform === platform)
+                .sort((a, b) => b.duration - a.duration)
+              const total = channels.reduce((sum, c) => sum + c.duration, 0)
+              const percent = Math.round(portion * 100)
+              if (!total) {
+                return (
+                  <div>
+                    Vous avez passé environ {percent}% (
+                    {msToNiceDuration(datum.duration)} cumulées) enregistrées
+                    sur {platform} pour ce créneau.
+                  </div>
+                )
+              }
+              return (
+                <>
+                  <div>
+                    Vous avez passé <strong>{percent}%</strong> de votre temps
+                    de fréquentation de vidéos connectées sur{" "}
+                    <strong>{platform}</strong> ({msToNiceDuration(total)} sur{" "}
+                    {msToNiceDuration(datum.duration)} cumulées enregistrées)
+                    pour ce créneau.
+                  </div>
+                  <div>
+                    Chaînes regardées
+                    <ol>
+                      {channels.map(({ channel, duration }) => (
+                        <li key={channel}>
+                          {Math.round((duration / total) * 100)}% - {channel} (
+                          {msToNiceDuration(duration)})
+                        </li>
+                      ))}
+                    </ol>
+                  </div>
+                </>
+              )
+            }}
+          />
         </div>
       )}
     </Measure>

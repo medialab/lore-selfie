@@ -2,16 +2,18 @@ This is a [Plasmo extension](https://docs.plasmo.com/) project bootstrapped with
 
 ## Installation
 
-Prerequists:
+Prerequisites
 
 - [install git](https://git-scm.com/)
-- [install node](https://nodejs.org/)
+- [Node.js](https://nodejs.org/) 24
 
 ```bash
 git clone https://github.com/medialab/lore-selfie.git
 cd lore-selfie
-npm install
+npm ci
 ```
+
+Alternatively, use `pnpm install --frozen-lockfile` with pnpm 9, as in CI.
 
 ## Getting Started
 
@@ -42,6 +44,17 @@ npm run build
 ```
 
 This should create a production bundle for your extension, ready to be zipped and published to the stores.
+
+## Verification
+
+Run the build before the type check on a fresh checkout. Plasmo generates the messaging types during the build.
+
+```bash
+npm run build
+npm run build:firefox
+npm run typecheck
+npm run lint
+```
 
 ## Submit to the webstores
 

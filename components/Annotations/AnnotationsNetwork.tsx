@@ -21,7 +21,7 @@ import {
 import { MdFilterCenterFocus } from "react-icons/md"
 import Measure from "react-measure"
 
-import "@react-sigma/core/lib/react-sigma.min.css"
+import "@react-sigma/core/lib/style.css"
 
 import type { Annotations } from "~types/annotations"
 import type { AvailableChannels, Dimensions } from "~types/common"

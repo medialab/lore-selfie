@@ -1,6 +1,5 @@
 import { extent, max } from "d3-array"
 import { scaleLinear } from "d3-scale"
-import { inferTickTimespan } from "helpers"
 import { useEffect, useMemo, useState } from "react"
 import { Tooltip } from "react-tooltip"
 import { useInterval } from "usehooks-ts"
@@ -14,6 +13,7 @@ import {
   FOCUS_TAB,
   LIVE_USER_ACTIVITY_RECORD
 } from "~constants"
+import { inferTickTimespan } from "~helpers"
 import type {
   CaptureEvent,
   ChatActivityRecordEvent
@@ -495,7 +495,22 @@ function DayVisualization({
           )
         )}
       </svg>
-      <Tooltip id="daily-vis-tooltip" />
+      <Tooltip
+        id="daily-vis-tooltip"
+        render={({ content, activeAnchor }) => {
+          const url = activeAnchor?.getAttribute("data-content-url")
+          const item = url && contentsMap.get(url)
+          if (!item) return content
+          return (
+            <>
+              <h2>{item.title}</h2>
+              <h3>
+                {item.channel} {item.platform}
+              </h3>
+            </>
+          )
+        }}
+      />
     </>
   )
 }

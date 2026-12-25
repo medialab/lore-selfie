@@ -194,7 +194,7 @@ export default function DayTimeline({
       className="DayTimeline"
       width={width}
       height={height}
-      viewBox={`"0 0 ${width} ${height}`}>
+      viewBox={`0 0 ${width} ${height}`}>
       {/* <rect
         fill="blue"
         x={0}

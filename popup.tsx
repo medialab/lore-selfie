@@ -1,8 +1,13 @@
+/**
+ * This is the main popup component for the "lore selfie" browser extension.
+ * It provides a user interface for viewing recent content activity, managing settings, and downloading activity data.
+ * The popup communicates with background scripts to fetch and update data.
+ */
 import { useEffect, useState } from "react"
 
 import { usePort } from "@plasmohq/messaging/hook"
 
-import "styles/Popup.scss"
+import "~styles/Popup.scss"
 
 import { v4 as generateId } from "uuid"
 

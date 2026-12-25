@@ -1,5 +1,6 @@
+import type { ReactNode } from "react"
+
 import { PLATFORMS } from "~constants"
-import type { ReactNode } from "~node_modules/@types/react"
 
 import type { BrowseViewEvent, CaptureEventsList } from "./captureEventsTypes"
 

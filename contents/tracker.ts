@@ -1,3 +1,7 @@
+/*
+ * This content script is responsible for tracking user activity on supported platforms (YouTube, Twitch).
+ */
+
 import type { PlasmoCSConfig } from "plasmo"
 import { v4 as generateId } from "uuid"
 

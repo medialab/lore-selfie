@@ -31,7 +31,6 @@ import {
 } from "~types/captureEventsTypes"
 import type {
   AvailableChannel,
-  AvailableChannels,
   FilterEventsPayload,
   HabitsData
 } from "~types/common"
@@ -298,7 +297,7 @@ const handler: PlasmoMessaging.PortHandler = async (req, res) => {
         }
       })
       // eslint-disable-next-line
-      const channelsList = new Map()
+      const channelsList = new Map<string, AvailableChannel>()
       filteredEvents.forEach((event: BrowseViewEvent) => {
         const { channelId, channelName } = event.metadata
         const { platform, url } = event
@@ -331,14 +330,10 @@ const handler: PlasmoMessaging.PortHandler = async (req, res) => {
         requestId,
         result: {
           status: "success",
-          data: Array.from(
-            channelsList.values().map(
-              (channel): AvailableChannel => ({
-                ...channel,
-                urlsCount: Array.from(channel.urls).length
-              })
-            )
-          ) as AvailableChannels
+          data: Array.from(channelsList.values(), (channel) => ({
+            ...channel,
+            urlsCount: channel.urls.size
+          }))
         }
       })
       break

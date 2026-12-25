@@ -304,8 +304,7 @@ export default function DatePicker({
                         setIsSelecting(false)
                       }
                     }
-                    const handleMouseEnter = (e) => {
-                      e.stopPropagation()
+                    const handleMouseEnter = () => {
                       if (
                         range &&
                         isSelecting &&
@@ -321,7 +320,7 @@ export default function DatePicker({
                         onMouseEnter={handleMouseEnter}
                         className={`day ${isSelected ? "is-selected" : ""} ${outOfMonth ? "out-of-month" : ""} ${isDisabled ? "is-disabled" : ""}`}
                         data-tooltip-id="datepicker-tooltip"
-                        data-tooltip-html={`${daysMap[weekId]} ${dateNumber === 1 ? "1<sup>er</sup>" : dateNumber} ${monthsMap[date.getMonth()]} ${date.getFullYear()}`}>
+                        data-tooltip-content={`${daysMap[weekId]} ${dateNumber === 1 ? "1ᵉʳ" : dateNumber} ${monthsMap[date.getMonth()]} ${date.getFullYear()}`}>
                         {radius ? (
                           <div className="value-indicator-container">
                             <div

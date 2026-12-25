@@ -18,7 +18,7 @@ interface ChannelsEditionProps {
   tags: {
     [key: string]: Tag
   }
-  onChange(a: AvailableChannels): void
+  onChange(creators: Record<string, Creator>): void
   onDeleteItem(id: string): void
 }
 

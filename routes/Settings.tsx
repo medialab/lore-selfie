@@ -1,5 +1,7 @@
 import { useEffect, useState } from "react"
 
+import { usePort } from "@plasmohq/messaging/hook"
+
 import InputToValidate from "~components/FormComponents/InputToValidate"
 import HandlesManager from "~components/HandlesManager"
 import {
@@ -9,7 +11,6 @@ import {
   SET_SETTING
 } from "~constants"
 import { formatNumber, lengthInUtf8Bytes } from "~helpers"
-import { usePort } from "~node_modules/@plasmohq/messaging/dist/hook"
 import type { Handle, Settings } from "~types/settings"
 
 function SettingsView() {
@@ -191,7 +192,9 @@ function SettingsView() {
                   Fréquence de l'enregistrement de l'activité (en milisecondes)
                 </p>
                 <InputToValidate
-                  placeholderFn={(val) => formatNumber(val) + " milisecondes"}
+                  placeholderFn={(val) =>
+                    formatNumber(Number(val)) + " millisecondes"
+                  }
                   onRemove={undefined}
                   value={+settings.liveRecordingInterval}
                   type="number"
@@ -199,7 +202,10 @@ function SettingsView() {
                     if (!isNaN(+val) && +val >= 1000) {
                       settingsPort.send({
                         actionType: SET_SETTING,
-                        payload: { key: "liveRecordingInterval", value: val }
+                        payload: {
+                          key: "liveRecordingInterval",
+                          value: Number(val)
+                        }
                       })
                     } else {
                       alert(

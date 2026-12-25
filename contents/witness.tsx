@@ -1,3 +1,9 @@
+/**
+ * Displays a witness message on the page when the extension is recording activity.
+ * This is a content script that runs in the context of the web page.
+ * It checks if the extension is active and recording activity, and if so, it displays a message to the user.
+ */
+
 import cssText from "data-text:~/contents/witness.css"
 
 import { Storage } from "@plasmohq/storage"

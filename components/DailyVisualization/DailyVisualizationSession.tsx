@@ -54,7 +54,7 @@ const Session = ({
                   transform={`translate(${x}, ${startY})`}>
                   <rect
                     data-tooltip-id="daily-vis-tooltip"
-                    data-tooltip-html={spansSettings[spanId].tooltipFn({
+                    data-tooltip-content={spansSettings[spanId].tooltipFn({
                       start,
                       end
                     })}
@@ -170,33 +170,7 @@ const Session = ({
       </g>
       <g className="browing-events-layer">
         {browsingEvents.map(
-          ({
-            platform,
-            id,
-            // metadata = {},
-            // date,
-            // url,
-            // viewType,
-            endY,
-            computedContents,
-            y
-          }) => {
-            // const label = `${metadata.title} (${viewType} ${platform})`;
-            // const tooltipHTML = `<ul class="event-tooltip-content">
-            // ${Object.entries(metadata).map(([key, value]) => `
-            //   <li>
-            //     <em>${key}</em><code>${JSON.stringify(value)}</code>
-            //   </li>
-            //   `).join('\n')
-            //   }
-            // </ul>`;
-            const tooltipHTML = computedContents
-              ? `
-            <h2>${computedContents.title}</h2>
-            <h3>${computedContents.channel} ${computedContents.platform}</h3>
-            `
-              : undefined
-
+          ({ platform, id, url, endY, computedContents, y }) => {
             const fontSize = computedContents
               ? (8 / ("" + computedContents.index).length) * 1.5
               : 5
@@ -206,7 +180,7 @@ const Session = ({
                 className={`browsing-event ${platform}`}
                 transform={`translate(${x + gutter}, ${y})`}
                 data-tooltip-id={"daily-vis-tooltip"}
-                data-tooltip-html={tooltipHTML}>
+                data-content-url={url}>
                 <line
                   x1={0}
                   x2={0}
@@ -230,32 +204,6 @@ const Session = ({
                     {computedContents.index}
                   </text>
                 ) : null}
-
-                {/* <foreignObject
-                  x={0}
-                  y={-5}
-                  width={(width - gutter) / 2}
-                  height={window.innerHeight}
-                // style={{pointerEvents: 'none'}}
-                >
-                  <div
-                    xmlns="http://www.w3.org/1999/xhtml"
-                    className="event-label"
-                    data-tooltip-id={'daily-vis-tooltip'}
-                    data-tooltip-html={tooltipHTML}
-                  >
-                    {label}
-                  </div>
-                </foreignObject> */}
-
-                {/* <text
-                  textAnchor="start"
-                  x={width/2 + 10}
-                  y={3}
-
-                >
-                  {new Date(date).toLocaleTimeString()}
-                </text> */}
               </g>
             )
           }
